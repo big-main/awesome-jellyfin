@@ -1,12 +1,13 @@
+# yaml-language-server: $schema=./schema.json
 clients:
   - name: "Jellyfin Media Player"
     targets: [Windows, Linux, macOS]
-    oss: https://github.com/jellyfin/jellyfin-media-player
+    oss: https://github.com/jellyfin/jellyfin-desktop
     official: true
     downloads:
       - type: github
         owner: jellyfin
-        repo: jellyfin-media-player
+        repo: jellyfin-desktop
       - type: flathub
         package: com.github.iwalton3.jellyfin-media-player
 
@@ -33,15 +34,6 @@ clients:
       - type: app-store
         id: "1604098728"
 
-  - name: "Sunkfin"
-    targets: [iOS]
-    oss: https://github.com/jackcrane/sunkfin
-    official: false
-    beta: false
-    downloads:
-      - type: app-store
-        id: "6743207349"
-
   - name: "Jellyfin Vue"
     targets: [Browser]
     oss: https://github.com/jellyfin/jellyfin-vue
@@ -56,7 +48,7 @@ clients:
         url: https://jf-vue.pages.dev/
 
   - name: "Pelagica"
-    targets: [Browser]
+    targets: [Browser, Windows, Linux, macOS, AppleTV, Tizen, WebOS]
     oss: https://github.com/PelagicaApp/pelagica
     official: false
     website: https://pelagica.app/
@@ -64,6 +56,11 @@ clients:
     downloads:
       - type: docker
         user: kartoffelchipss
+        repo: pelagica
+      - type: app-store
+        id: "6811079730"
+      - type: github
+        owner: PelagicaApp
         repo: pelagica
       - type: demo
         url: https://demo.pelagica.app/
@@ -101,7 +98,7 @@ clients:
 
   - name: "Jellyfin Mobile for iOS"
     targets: [iOS]
-    oss: https://github.com/jellyfin/jellyfin-expo
+    oss: https://github.com/jellyfin/jellyfin-ios
     official: true
     downloads:
       - type: app-store
@@ -136,21 +133,6 @@ clients:
         icon: LG
         url: https://us.lgappstv.com/main/tvapp/detail?appId=1030579
 
-  - name: "Findroid"
-    targets: [Android]
-    oss: https://github.com/jarnedemeulemeester/findroid
-    official: false
-    beta: true
-    downloads:
-      - type: shield
-        label: Izzysoft
-        url: https://apt.izzysoft.de/fdroid/index/apk/dev.jdtech.jellyfin
-      - type: google-play
-        id: dev.jdtech.jellyfin
-      - type: shield
-        icon: F-Droid
-        url: https://f-droid.org/en/packages/dev.jdtech.jellyfin/
-
   - name: "Sailfin"
     targets: [SailfishOS]
     oss: https://github.com/heartfin/harbour-sailfin
@@ -169,6 +151,16 @@ clients:
       - type: app-store
         id: "1136220934"
 
+  - name: "Neptune"
+    targets: [AppleTV]
+    website: https://neptuneplayer.com/
+    price:
+      free: true
+      paid: true
+    downloads:
+      - type: app-store
+        id: "6756797773"
+
   - name: "VidHub"
     targets: [Android, AndroidTV, iOS, AppleTV, macOS]
     website: https://okaapps.com/product/1659622164
@@ -180,29 +172,6 @@ clients:
         id: com.oumi.utility.media.hub
       - type: app-store
         id: "1659622164"
-
-  - name: "sonixd"
-    targets: [Browser]
-    types: [Music]
-    oss: https://github.com/jeffvli/sonixd
-    official: false
-    beta: true
-    downloads:
-      - type: github
-        owner: jeffvli
-        repo: sonixd
-
-  - name: "Finamp"
-    targets: [Android, iOS]
-    types: [Music]
-    oss: https://github.com/jmshrv/finamp
-    official: false
-    beta: false
-    downloads:
-      - type: google-play
-        id: com.unicornsonlsd.finamp
-      - type: app-store
-        id: "1574922594"
 
   - name: "Plappa"
     targets: [iOS]
@@ -221,9 +190,6 @@ clients:
       free: true
       paid: true
     downloads:
-      - type: shield
-        icon: Amazon
-        url: https://www.amazon.com/gp/product/B01ENT3I1Q/ref=mas_pm_mrmc
       - type: app-store
         id: "1059536415"
       - type: google-play
@@ -241,12 +207,12 @@ clients:
   - name: "Supersonic"
     targets: [Windows, Linux, macOS]
     types: [Music]
-    oss: https://github.com/dweymouth/supersonic
+    oss: https://github.com/supersonic-app/supersonic
     official: false
     beta: true
     downloads:
       - type: github
-        owner: dweymouth
+        owner: supersonic-app
         repo: supersonic
       - type: flathub
         package: io.github.dweymouth.supersonic
@@ -254,12 +220,12 @@ clients:
   - name: "Tauon Music Box"
     targets: [Windows, Linux]
     types: [Music]
-    oss: https://github.com/Taiko2k/TauonMusicBox
+    oss: https://github.com/Taiko2k/Tauon
     official: false
     downloads:
       - type: github
         owner: Taiko2k
-        repo: TauonMusicBox
+        repo: Tauon
       - type: flathub
         package: com.github.taiko2k.tauonmb
 
@@ -274,51 +240,6 @@ clients:
       - type: flathub
         package: com.github.iwalton3.jellyfin-mpv-shim
 
-  - name: "Jellyamp"
-    targets: [Windows, Linux]
-    types: [Music]
-    oss: https://github.com/m0ngr31/jellyamp
-    official: false
-    downloads:
-      - type: github
-        owner: m0ngr31
-        repo: jellyamp
-
-  - name: "Preserve"
-    targets: [Browser, Windows, Linux]
-    types: [Music]
-    oss: https://gitlab.com/preserve/preserve
-    official: false
-    beta: true
-    downloads:
-      - type: gitlab
-        owner: preserve
-        repo: preserve
-      - type: demo
-        url: https://preserveplayer.com/
-
-  - name: "Sonixd"
-    targets: [Windows, Linux, macOS]
-    types: [Music]
-    oss: https://github.com/jeffvli/sonixd
-    official: false
-    beta: true
-    downloads:
-      - type: github
-        owner: jeffvli
-        repo: sonixd
-
-  - name: "Feishin"
-    targets: [Browser, Windows, Linux, macOS]
-    types: [Music]
-    oss: https://github.com/jeffvli/feishin
-    official: false
-    beta: true
-    downloads:
-      - type: github
-        owner: jeffvli
-        repo: feishin
-
   - name: "Manet"
     targets: [iOS]
     types: [Music]
@@ -332,13 +253,13 @@ clients:
   - name: "Fintunes"
     targets: [Android, iOS]
     types: [Music]
-    oss: https://github.com/leinelissen/jellyfin-audio-player
+    oss: https://github.com/leinelissen/fintunes
     official: false
     beta: false
     downloads:
       - type: github
         owner: leinelissen
-        repo: jellyfin-audio-player
+        repo: fintunes
       - type: shield
         icon: F-Droid
         url: https://f-droid.org/en/packages/nl.moeilijkedingen.jellyfinaudioplayer
@@ -357,31 +278,6 @@ clients:
         owner: prayag17
         repo: Blink
 
-  - name: "AFinity"
-    targets: [Android]
-    oss: https://github.com/MakD/AFinity
-    official: false
-    beta: true
-    website: https://afinity.vercel.app
-    downloads:
-      - type: github
-        owner: MakD
-        repo: AFinity
-
-  - name: "Gelli"
-    targets: [Android]
-    types: [Music]
-    oss: https://github.com/dkanada/gelli
-    official: false
-    beta: false
-    downloads:
-      - type: github
-        owner: dkanada
-        repo: gelli
-      - type: shield
-        icon: F-Droid
-        url: https://f-droid.org/packages/com.dkanada.gramophone
-
   - name: "JellyBook"
     targets: [Android, iOS]
     types: [Reader]
@@ -399,18 +295,6 @@ clients:
         icon: App Store
         label: TestFlight
         url: "https://testflight.apple.com/join/lEXKY4Dl"
-
-  - name: "Shadfin"
-    targets: [Browser]
-    oss: https://github.com/Shadfin/app
-    official: false
-    beta: true
-    downloads:
-      - type: github
-        owner: Shadfin
-        repo: app
-      - type: demo
-        url: https://main.shadfin-standalone.pages.dev
 
   - name: "Symfonium"
     targets: [Android]
@@ -435,30 +319,13 @@ clients:
       - type: demo
         url: https://jellyflix.kiejon.com/
       - type: app-store
-        id: 6476043683
+        id: "6476043683"
       - type: github
         owner: jellyflix-app
         repo: jellyflix
 
-  - name: "Streamyfin"
-    targets: [Android, iOS]
-    official: false
-    beta: false
-    website: https://streamyfin.app
-    oss: https://github.com/fredrikburmester/streamyfin
-    price:
-      free: true
-    downloads:
-      - type: app-store
-        id: "6593660679"
-      - type: google-play
-        id: com.fredrikburmester.streamyfin
-      - type: github
-        owner: fredrikburmester
-        repo: streamyfin
-
   - name: "Switchfin"
-    targets: [NintendoSwitch, macOS, Linux, Windows]
+    targets: [NintendoSwitch, Xbox, macOS, Linux, Windows, PlayStation]
     official: false
     beta: true
     oss: https://github.com/dragonflylee/switchfin
@@ -470,7 +337,7 @@ clients:
         repo: switchfin
 
   - name: "tsukimi"
-    targets: [Linux, Windows]
+    targets: [Linux]
     oss: https://github.com/tsukinaha/tsukimi
     official: false
     beta: true
@@ -558,31 +425,6 @@ clients:
         icon: AppGallery
         url: https://appgallery.huawei.com/app/detail?id=org.ohpg.fin.video
 
-  - name: Bloodin
-    targets: [Windows, Linux, macOS]
-    oss: https://github.com/pathetic/bloodin
-    beta: true
-
-  - name: DUNE
-    targets: [AndroidTV]
-    oss: https://github.com/Sam42a/DUNE
-    official: false
-    beta: true
-    downloads:
-      - type: github
-        owner: Sam42a
-        repo: DUNE
-
-  - name: "yybx"
-    targets: [iOS, AppleTV]
-    website: https://yybpro.com
-    price:
-      free: false
-      paid: true
-    downloads:
-      - type: app-store
-        id: "1519723194"
-
   - name: "HamHub"
     targets: [iOS, AppleTV, macOS]
     website: https://www.hamhub.app/
@@ -647,18 +489,6 @@ clients:
         text: Build It Yourself
         url: https://github.com/jellyfin/jellyfin-tizen
 
-  - name: FinMusic
-    targets: [HarmonyOS]
-    types: [Music]
-    oss: https://github.com/OHPG/FinMusic
-    downloads:
-      - type: shield
-        icon: AppGallery
-        url: https://appgallery.huawei.com/app/detail?id=org.ohpg.fin.music
-      - type: github
-        owner: OHPG
-        repo: FinMusic
-
   - name: "Discrete"
     targets: [iOS, macOS]
     types: [Music]
@@ -671,17 +501,6 @@ clients:
     downloads:
       - type: app-store
         id: "6746067740"
-
-  - name: "Foxy"
-    targets: [Windows, Linux, macOS]
-    types: [Music]
-    oss: https://github.com/Devioxic/Foxy-Desktop
-    official: false
-    beta: false
-    downloads:
-      - type: github
-        owner: Devioxic
-        repo: Foxy-Desktop
 
   - name: "Jelly Music App"
     targets: [Browser, Windows, macOS, Linux]
@@ -709,28 +528,6 @@ clients:
         id: com.appsynergyts.phyn
       - type: app-store
         id: "6457674815"
-
-  - name: "Finetic"
-    targets: [Browser]
-    oss: https://github.com/AyaanZaveri/finetic
-    official: false
-    beta: false
-    price:
-      free: true
-    downloads:
-      - type: github
-        owner: AyaanZaveri
-        repo: finetic
-
-  - name: "Reefin"
-    targets: [Android, AndroidTV]
-    website: https://reefin.dev/
-    downloads:
-      - type: google-play
-        id: com.shady.reefin
-      - type: github
-        owner: SKULSHADY
-        repo: reefin
 
   - name: "Hills"
     targets: [Windows, Android]
@@ -761,7 +558,7 @@ clients:
 
   - name: "JellyRock"
     targets: [Roku]
-    oss: https://github.com/cewert/jellyrock
+    oss: https://github.com/jellyrock/jellyrock
     price:
       free: true
       paid: false
@@ -772,20 +569,8 @@ clients:
         icon: Roku
         url: https://channelstore.roku.com/details/232f9e82db11ce628e3fe7e01382a330:a85d6e9e520567806e8dae1c0cabadd5/jellyrock
       - type: github
-        owner: cewert
+        owner: jellyrock
         repo: jellyrock
-
-  - name: Wholphin
-    targets: [AndroidTV]
-    oss: https://github.com/damontecres/Wholphin
-    official: false
-    beta: false
-    downloads:
-      - type: google-play
-        id: com.github.damontecres.wholphin
-      - type: github
-        owner: damontecres
-        repo: Wholphin
 
   - name: Void
     targets: [Android, AndroidTV]
@@ -817,36 +602,6 @@ clients:
         repo: gelly
       - type: flathub
         package: io.m51.Gelly
-
-  - name: "Moonfin"
-    targets: [AndroidTV, Roku, webOS, Tizen, AppleTV, Browser, Windows, Linux, macOS, iOS, Android]
-    oss: https://github.com/Moonfin-Client
-    official: false    
-    price:
-      free: true
-      paid: false
-    downloads:
-      - 
-        type: github
-        owner: Moonfin-Client
-        repo: Moonfin-Core
-        label: Core
-      - 
-        type: github
-        owner: Moonfin-Client
-        repo: Roku
-        label: Roku
-      - 
-        type: github
-        owner: Moonfin-Client
-        repo: Smart-TV
-        label: webOS and Tizen
-      - 
-        type: google-play
-        id: org.moonfin.androidtv
-      - 
-        type: app-store
-        id: "6761283970"
 
   - name: ampcast
     targets: [Browser, Windows, Linux, macOS]
@@ -893,7 +648,7 @@ clients:
     downloads:
       - type: google-play
         id: com.hush.yamby
-  
+
   - name: JellySee
     targets: [AppleTV]
     official: false
@@ -904,7 +659,7 @@ clients:
     downloads:
       - type: app-store
         id: "6748783768"
-          
+
   - name: Dee Jellie
     targets: [iOS, AppleTV, macOS]
     types: [Music]
@@ -938,14 +693,6 @@ clients:
       - type: github
         owner: sureshfizzy
         repo: JellyCine
-
-  - name: Playtorrio
-    targets: [Windows, macOS, Linux, Android]
-    oss: https://github.com/ayman708-UX/PlayTorrio
-    downloads:
-      - type: github
-        owner: ayman708-UX
-        repo: PlayTorrio
 
   - name: JellyTV
     targets: [iOS]
@@ -981,7 +728,7 @@ clients:
   - name: Litefin
     targets: [Tizen, WebOS]
     oss: https://github.com/MoazSalem/litefin
-    official: false    
+    official: false
     price:
       free: true
       paid: false
@@ -999,6 +746,16 @@ clients:
       - type: github
         owner: jellyfin
         repo: jellyfin-web
+
+  - name: "Jellium Desktop"
+    targets: [Windows, Linux, macOS]
+    oss: https://github.com/andrewrabert/jellium-desktop
+    official: false
+    beta: true
+    downloads:
+      - type: github
+        owner: andrewrabert
+        repo: jellium-desktop
 
   - name: "LiveFin"
     targets: [iOS, macOS]
@@ -1022,6 +779,155 @@ clients:
       - type: github
         owner: kontell
         repo: pvr.kofin
+
+  - name: "Linthra"
+    targets: [Android]
+    types: [Music]
+    oss: https://github.com/TheZupZup/Linthra
+    official: false
+    beta: false
+    downloads:
+      - type: github
+        owner: TheZupZup
+        repo: Linthra
+      - type: shield
+        icon: F-Droid
+        url: https://f-droid.org/packages/io.github.thezupzup.linthra/
+
+  - name: "Mellow"
+    targets: [Android]
+    oss: https://github.com/Malinskiy/mellow
+    official: false
+    price:
+      free: true
+      paid: false
+    downloads:
+      - type: github
+        owner: Malinskiy
+        repo: mellow
+
+  - name: "Kofin for Jellyfin"
+    targets: [Kodi]
+    oss: https://github.com/kontell/plugin.video.kofin
+    official: false
+    price:
+      free: true
+      paid: false
+    downloads:
+      - type: github
+        owner: kontell
+        repo: plugin.video.kofin
+
+  - name: "Spectati"
+    targets: [iOS, AppleTV, macOS]
+    website: https://spectati.com
+    price:
+      free: true
+      paid: true
+    downloads:
+      - type: app-store
+        id: "6767241047"
+
+  - name: "Jellyfin for Xbox"
+    targets: [Xbox]
+    oss: https://github.com/jellyfin/jellyfin-xbox
+    official: true
+    beta: true
+    downloads:
+      - type: github
+        owner: jellyfin
+        repo: jellyfin-xbox
+
+  - name: "Movian Jellyfin"
+    targets: [PlayStation]
+    oss: https://github.com/LouisMarotta/m7-jellyfin
+    official: true
+    beta: true
+    downloads:
+      - type: github
+        owner: LouisMarotta
+        repo: m7-jellyfin
+
+  - name: "RoadSonic"
+    targets: [iOS]
+    types: [Music]
+    official: false
+    beta: false
+    website: https://www.roadsonic.com/
+    price:
+      free: true
+      paid: true
+    downloads:
+      - type: app-store
+        id: "6811639958"
+
+  - name: "Strimr"
+    targets: [iOS, macOS, AppleTV]
+    oss: https://github.com/wunax/strimr
+    official: false
+    beta: false
+    price:
+      free: true
+      paid: false
+    downloads:
+      - type: app-store
+        id: "6757491271"
+
+  - name: "ReelFin"
+    targets: [iOS, AppleTV]
+    website: https://flovflo.github.io/reelfin-site/
+    price:
+      free: true
+      paid: false
+    downloads:
+      - type: app-store
+        id: "6762079357"
+
+  - name: Meringo
+    targets: [Android]
+    types: [Music]
+    official: false
+    website: https://meringo.app
+    price:
+      free: false
+      paid: true
+    downloads:
+      - type: google-play
+        id: app.meringo
+
+  - name: "Sanctumd"
+    targets: [Android, AndroidTV]
+    oss: https://github.com/Phioster/sanctum_daemon
+    website: https://sanctumd.dpdns.org
+    official: false
+    beta: false
+    price:
+      free: true
+      paid: false
+    downloads:
+      - type: github
+        owner: Phioster
+        repo: sanctum_daemon
+
+  - name: "Tuvora"
+    targets: [Android, AndroidTV, AppleTV, iOS, Windows, macOS, Linux]
+    oss: https://github.com/paradox-kush/tuvora
+    website: https://tuvora.co/jellyfin-player
+    official: false
+    price:
+      free: true
+      paid: false
+    downloads:
+      - type: google-play
+        id: com.tuvora.mobile
+      - type: github
+        owner: paradox-kush
+        repo: TuvoraTV
+      - type: shield
+        label: TestFlight
+        content: iOS & Apple TV
+        color: blue
+        url: https://testflight.apple.com/join/XDc6gVXc
 
 targets:
   - key: Browser
@@ -1051,8 +957,16 @@ targets:
         mapped: "Sailfish OS"
       - name: HarmonyOS
         mapped: "HarmonyOS"
+
+  - key: Console
+    display: "🎮 Console"
+    has:
       - name: NintendoSwitch
         mapped: "Nintendo Switch"
+      - name: Xbox
+        mapped: "Xbox"
+      - name: PlayStation
+        mapped: "PlayStation"
 
   - key: TV
     display: "📺 TV"
@@ -1067,6 +981,8 @@ targets:
         mapped: "Roku"
       - name: Tizen
         mapped: "Tizen"
+      - name: Vega
+        mapped: "Vega"
       - name: WebOS
         mapped: "webOS"
 
